@@ -1,0 +1,6 @@
+@Api_MVC_Task_Form_HostAddress = http://localhost:5204
+
+GET {{Api_MVC_Task_Form_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

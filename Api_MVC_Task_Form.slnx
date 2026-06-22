@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Api_MVC_Task_Form/Api_MVC_Task_Form.csproj" />
+  <Project Path="MVC_Form/MVC_Form.csproj" Id="caeed61c-9359-40a8-8009-8c8b17dbfd5e" />
+</Solution>

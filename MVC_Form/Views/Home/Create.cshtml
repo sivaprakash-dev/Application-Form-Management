@@ -1,0 +1,1210 @@
+﻿@model App
+
+@section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<form asp-controller="Home" asp-action="Create" method="post" enctype="multipart/form-data" class="form-container">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <h1>Application Form</h1>
+
+    <div class="form-row">
+
+        <div class="input-box">
+            <label>FirstName</label>
+            <i class="fa-solid fa-user"></i>
+            <input placeholder="Enter your firstname" asp-for="FirstName" id="fname" type="text" />
+        </div>
+
+        <div class="input-box">
+            <label>MiddleName</label>
+            <i class="fa-solid fa-user"></i>
+            <input placeholder="Enter your middlename" asp-for="MiddleName" id="mname" type="text" />
+        </div>
+
+        <div class="input-box">
+            <label>LastName</label>
+            <i class="fa-solid fa-user"></i>
+            <input placeholder="Enter your lastname" asp-for="LastName" id="lname" type="text" />
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="input-box">
+            <label>Date Of Birth</label>
+            <i class="fa-solid fa-calendar"></i>
+            <input asp-for="Applicant_Date_Of_Birth" id="dob" type="datetime-local" />
+        </div>
+
+        <div class="input-box">
+            <label>Age</label>
+            <i class="fa-solid fa-clock"></i>
+            <input asp-for="Applicant_Age" id="age" type="number" readonly />
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="gender-box">
+            <label>Gender</label>
+
+            <div class="radio-group">
+                <input style ="width:15px; height:15px;" asp-for="Applicant_Gender" type="radio" value="Male" /><span>Male</span>
+
+                <input style="width:15px; height:15px;" asp-for="Applicant_Gender" type="radio" value="Female" /><span>Female</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="form-row">
+
+            <div class="gender-box">
+                <label>Skills</label>
+
+                <div class="radio-group">
+                    <input style="width:15px; height:15px;" asp-for="Applicant_Skills" type="checkbox" value="HTML" /><span>HTML</span>
+
+                    <input style="width:15px; height:15px;" asp-for="Applicant_Skills" type="checkbox" value="CSS" /><span>CSS</span>
+
+                    <input style="width:15px; height:15px;" asp-for="Applicant_Skills" type="checkbox" value="Java Script" /><span>Java Script</span>
+        
+                    <input style="width:15px; height:15px;" asp-for="Applicant_Skills" type="checkbox" value="C#" /><span>C#</span>
+
+                    <input style="width:15px; height:15px;" asp-for="Applicant_Skills" type="checkbox" value="MVC" /><span>MVC</span>
+
+                    <input style="width:15px; height:15px;" asp-for="Applicant_Skills" type="checkbox" value=".NET" /><span>.NET</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="input-box">
+            <label>Qualification</label>
+            <i style="margin-bottom:30px;" class="fa-solid fa-graduation-cap"></i>
+            <input placeholder="Enter qualification" asp-for="Applicant_Qualification" id="qualification" type="text" />
+        </div>
+
+        <div class="input-box">
+            <label>Domain</label>
+            <i class="fa-solid fa-briefcase"></i>
+            <input placeholder="Enter domain" asp-for="Domain" id="domain" type="text" />
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="input-box">
+            <label>Favourite Color</label>
+            <i class="fa-solid fa-palette"></i>
+            <input style="height:50px;" asp-for="Applicant_favourite_color" id="color" type="color" />
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="select-box">
+            <label>Country</label>
+            <i class="fa-solid fa-earth-asia"></i>
+
+            <select style="color:white;" asp-for="Country" id="country">
+                <option style="color:royalblue;">Select</option>
+                <option style="color:royalblue;">India</option>
+                <option style="color:royalblue;">USA</option>
+                <option style="color:royalblue;">UK</option>
+                <option style="color:royalblue;">Australia</option>
+            </select>
+        </div>
+
+
+        <div class="select-box">
+            <label>State</label>
+            <i class="fa-solid fa-location-dot"></i>
+
+            <select asp-for="State" id="state">
+                <option style="color:royalblue;">Select</option>
+                <option style="color:royalblue;">TamilNadu</option>
+                <option style="color:royalblue;">Kerala</option>
+                <option style="color:royalblue;">Karnataka</option>
+                <option style="color:royalblue;">AndhraPradesh</option>
+            </select>
+        </div>
+
+
+        <div class="select-box">
+            <label>District</label>
+            <i class="fa-solid fa-city"></i>
+
+            <select asp-for="City" id="city">
+                <option style="color:royalblue;">Select</option>
+                <option style="color:royalblue;">Chennai</option>
+                <option style="color:royalblue;">Coimbatore</option>
+                <option style="color:royalblue;">Madurai</option>
+                <option style="color:royalblue;">Salem</option>
+            </select>
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="input-box address-box">
+            <label>Address</label>
+            <i class="fa-solid fa-house"></i>
+            <input placeholder="Enter your address" asp-for="Applicant_Address" type="text" />
+        </div>
+
+        <div class="input-box">
+            <label>Pincode</label>
+            <i class="fa-solid fa-map-pin"></i>
+            <input placeholder="Enter pincode" asp-for="Pincode" type="number" />
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="mobile-box">
+            <label>Mobile Number</label>
+
+            <div class="phone-wrapper">
+                <input type="text" asp-for="Countrycode" id="countrycode" readonly class="code-box" />
+
+                <div class="phone-input">
+                    <i class="fa-solid fa-phone"></i>
+                    <input placeholder="Enter mobile number"
+                           asp-for="Applicant_Phone_Number"
+                           type="tel" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="input-box full-width">
+            <label>Email</label>
+            <i class="fa-solid fa-envelope"></i>
+            <input placeholder="Enter your email" asp-for="Applicant_Email" type="email" />
+            <span asp-validation-for="Applicant_Email" class="text-danger"></span>
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="file-box">
+            <label>Photo</label>
+            <i class="fa-solid fa-image"></i>
+            <input asp-for="Applicant_Photo" type="file" />
+            <span asp-validation-for="Applicant_Photo" class="text-danger"></span>
+        </div>
+
+        <div class="file-box">
+            <label>Resume</label>
+            <i class="fa-solid fa-file"></i>
+            <input asp-for="Applicant_Resume" type="file" />
+            <span asp-validation-for="Applicant_Resume" class="text-danger"></span>
+        </div>
+
+    </div>
+
+
+    <div class="form-row">
+
+        <div class="file-box">
+            <label>Audio</label>
+            <i class="fa-solid fa-music"></i>
+            <input asp-for="Applicant_Sample_Audio" type="file" />
+            <span asp-validation-for="Applicant_Sample_Audio" class="text-danger"></span>
+        </div>
+
+        <div class="file-box">
+            <label>Video</label>
+            <i class="fa-solid fa-video"></i>
+            <input asp-for="Applicant_Sample_Video" type="file" />
+            <span asp-validation-for="Applicant_Sample_Video" class="text-danger"></span>
+        </div>
+
+    </div>
+
+
+    <div class="submit-box">
+        <input id="submitBtn" type="submit" value="Submit" />
+    </div>
+
+</form>
+
+<script>
+
+     // Country -> State Dynamic Population
+    document.getElementById("country")
+        .addEventListener("change", function () {
+
+        let stateSelect = document.getElementById("state");
+
+        // Clear old states
+        stateSelect.innerHTML =
+            '<option value="Select">Select</option>';
+
+        // Get states based on country
+        let states = countryStateMap[this.value] || [];
+
+        // Add new states
+        states.forEach(function (state) {
+
+            let option = document.createElement("option");
+
+            option.value = state;
+            option.textContent = state;
+
+            stateSelect.appendChild(option);
+
+        });
+
+    });
+
+    // Country-State Mapping
+    const countryStateMap = {
+        "India": ["TamilNadu", "Kerala", "Karnataka", "AndhraPradesh"],
+        "USA": ["California", "Texas", "Florida", "New York"],
+        "UK": ["England", "Scotland", "Wales", "Northern Ireland"],
+        "Australia": ["New South Wales", "Victoria", "Queensland", "Western Australia"]
+    };
+
+
+
+
+
+	// Country code auto-fill based on country selection
+
+    document.getElementById("country")
+        .addEventListener("change", function () {
+        let countryCodeInput = document.getElementById("countrycode");
+        switch (this.value) {
+            case "India":
+                countryCodeInput.value = "+91";
+                break;
+            case "USA":
+                countryCodeInput.value = "+1";
+                break;
+            case "UK":
+                countryCodeInput.value = "+44";
+                break;
+            case "Australia":
+                countryCodeInput.value = "+61";
+                break;
+            default:
+                countryCodeInput.value = "";
+        }
+	});
+
+	// State-City Dynamic Population
+    document.getElementById("state")
+        .addEventListener("change", function () {
+        let citySelect = document.getElementById("city");
+        citySelect.innerHTML = '<option value="Select">Select</option>';
+        let cities = stateCityMap[this.value] || [];
+        cities.forEach(function (city) {
+            let option = document.createElement("option");
+            option.value = city;
+            option.textContent = city;
+            citySelect.appendChild(option);
+        });
+	});
+
+
+	// Country State-City Mapping
+
+    const stateCityMap = {
+        "TamilNadu": ["Chennai", "Coimbatore", "Madurai", "Salem"],
+        "Kerala": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur"],
+        "Karnataka": ["Bangalore", "Mysore", "Mangalore", "Hubli"],
+        "AndhraPradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati"]
+	};
+
+
+
+    // FirstName -> MiddleName Enable
+    document.getElementById("fname")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("mname").disabled = false;
+
+        }
+
+    });
+
+    // MiddleName -> LastName Enable
+    document.getElementById("mname")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("lname").disabled = false;
+
+        }
+
+    });
+
+    // LastName -> DOB Enable
+    document.getElementById("lname")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("dob").disabled = false;
+
+        }
+
+    });
+
+    // DOB -> Age Calculate
+    document.getElementById("dob")
+        .addEventListener("change", function () {
+
+        let dob = new Date(this.value);
+
+        let today = new Date();
+
+        let age = today.getFullYear() - dob.getFullYear();
+
+        let monthDiff = today.getMonth() - dob.getMonth();
+
+        if (
+            monthDiff < 0 ||
+            (monthDiff === 0 &&
+             today.getDate() < dob.getDate())
+        ) {
+            age--;
+        }
+
+        document.getElementById("age").value = age;
+
+        // Age Validation
+        if (age >= 18) {
+
+            document.getElementById("male").disabled = false;
+            document.getElementById("female").disabled = false;
+
+        }
+        else {
+
+            alert("Age must be 18 or above");
+
+            document.getElementById("male").disabled = true;
+            document.getElementById("female").disabled = true;
+
+        }
+
+    });
+
+    // Gender -> Skill Enable
+    document.getElementById("male")
+        .addEventListener("change", enableSkill);
+
+    document.getElementById("female")
+        .addEventListener("change", enableSkill);
+
+    function enableSkill() {
+
+        document.getElementById("skill").disabled = false;
+
+    }
+
+    // Skill -> Qualification
+    document.getElementById("skill")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("qualification")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Qualification -> Domain
+    document.getElementById("qualification")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("domain")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Domain -> Color
+    document.getElementById("domain")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("color")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Color -> Country
+    document.getElementById("color")
+        .addEventListener("input", function () {
+
+        document.getElementById("country")
+            .disabled = false;
+
+    });
+
+    // Country -> State
+    document.getElementById("country")
+        .addEventListener("change", function () {
+
+        if (this.value !== "") {
+
+            document.getElementById("state")
+                .disabled = false;
+
+        }
+
+    });
+
+    // State -> City
+    document.getElementById("state")
+        .addEventListener("change", function () {
+
+        if (this.value !== "") {
+
+            document.getElementById("city")
+                .disabled = false;
+
+        }
+
+    });
+
+    // City -> Address
+    document.getElementById("city")
+        .addEventListener("change", function () {
+
+        if (this.value !== "") {
+
+            document.getElementById("address")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Address -> Pincode
+    document.getElementById("address")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("pincode")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Pincode -> Phone
+    document.getElementById("pincode")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("phone")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Phone -> Email
+    document.getElementById("phone")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("email")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Email -> Photo
+    document.getElementById("email")
+        .addEventListener("input", function () {
+
+        if (this.value.trim() !== "") {
+
+            document.getElementById("photo")
+                .disabled = false;
+
+        }
+
+    });
+
+    // Photo -> Resume
+    document.getElementById("photo")
+        .addEventListener("change", function () {
+
+        document.getElementById("resume")
+            .disabled = false;
+
+    });
+
+    // Resume -> Audio
+    document.getElementById("resume")
+        .addEventListener("change", function () {
+
+        document.getElementById("audio")
+            .disabled = false;
+
+    });
+
+    // Audio -> Video
+    document.getElementById("audio")
+        .addEventListener("change", function () {
+
+        document.getElementById("video")
+            .disabled = false;
+
+    });
+
+    // Video -> Submit
+    document.getElementById("video")
+        .addEventListener("change", function () {
+
+        document.getElementById("submitBtn")
+            .disabled = false;
+
+    });
+
+</script>
+
+
+
+<style>
+ 
+    /* ========================================
+       PREMIUM APPLICATION FORM - MODERN DESIGN
+       Gradient Theme with Animations
+       ======================================== */
+
+    @@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        padding: 2rem;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+
+        /* Animated Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: repeating-linear-gradient(45deg, rgba(59, 130, 246, 0.03) 0px, rgba(59, 130, 246, 0.03) 2px, transparent 2px, transparent 10px), radial-gradient(circle at 20% 80%, rgba(20, 184, 166, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+    /* Form Container */
+    .form-container {
+        max-width: 1100px;
+        width: 100%;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 32px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        padding: 2.2rem 2rem 2.8rem 2rem;
+        transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+        /* Animated Border Effect */
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #14b8a6 0%, #3b82f6 25%, #f59e0b 50%, #3b82f6 75%, #14b8a6 100%);
+            background-size: 200% 100%;
+            animation: borderGlow 3s ease infinite;
+            z-index: 1;
+        }
+
+    @@keyframes borderGlow {
+        0% {
+            background-position: 0% 0%;
+        }
+
+        100% {
+            background-position: 200% 0%;
+        }
+    }
+
+    /* Form Hover Effect */
+    .form-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Decorative Corner Elements */
+    .form-container::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, rgba(20, 184, 166, 0.04) 0%, transparent 70%);
+        pointer-events: none;
+        border-radius: 50%;
+    }
+
+    /* Heading */
+    h1 {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #14b8a6 0%, #3b82f6 50%, #f59e0b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 2rem;
+        letter-spacing: -0.5px;
+        position: relative;
+    }
+
+        h1::before {
+            content: '📝';
+            position: absolute;
+            left: 25%;
+            top: -5px;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            animation: floatIcon 3s ease infinite;
+        }
+
+        h1::after {
+            content: '✨';
+            position: absolute;
+            right: 25%;
+            top: -5px;
+            font-size: 1.8rem;
+            opacity: 0.6;
+            animation: floatIcon 3s ease infinite reverse;
+        }
+
+    @@keyframes floatIcon {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+
+    /* Form Rows */
+    .form-row {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    /* Input Boxes */
+    .input-box, .select-box, .gender-box, .mobile-box, .file-box {
+        flex: 1;
+        min-width: 200px;
+        position: relative;
+    }
+
+    /* Labels */
+    label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+        transition: color 0.3s ease;
+    }
+
+    /* Input Fields */
+    .input-box input, .select-box select, .mobile-box input, .file-box input {
+        width: 100%;
+        padding: 0.85rem 1rem 0.85rem 2.8rem;
+        border: 2px solid #e2e8f0;
+        border-radius: 16px;
+        font-size: 0.9rem;
+        font-family: 'Inter', sans-serif;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+        color: #1e293b;
+        font-weight: 500;
+    }
+
+        /* Focus Effects */
+        .input-box input:focus, .select-box select:focus, .mobile-box input:focus, .file-box input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Hover Effects */
+        .input-box input:hover, .select-box select:hover, .mobile-box input:hover, .file-box input:hover {
+            border-color: #cbd5e1;
+            background: #fefefe;
+        }
+
+    /* Icons inside inputs */
+    .input-box i, .select-box i, .mobile-box i, .file-box i {
+        position: absolute;
+        left: 1rem;
+        bottom: 0.85rem;
+        color: #94a3b8;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+
+    .input-box:hover i, .select-box:hover i, .mobile-box:hover i, .file-box:hover i {
+        color: #3b82f6;
+    }
+
+    .input-box input:focus ~ i, .select-box select:focus ~ i, .mobile-box input:focus ~ i, .file-box input:focus ~ i {
+        color: #3b82f6;
+        transform: scale(1.1);
+    }
+
+    /* Radio and Checkbox Groups */
+    .radio-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        background: #f8fafc;
+        padding: 0.7rem 1rem;
+        border-radius: 16px;
+        border: 2px solid #e2e8f0;
+        min-height: 54px;
+        transition: all 0.3s ease;
+    }
+
+        .radio-group:hover {
+            border-color: #3b82f6;
+            background: #fefefe;
+        }
+
+        .radio-group span {
+            margin-left: 0.25rem;
+            margin-right: 0.8rem;
+            color: #334155;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .radio-group input[type="radio"],
+        .radio-group input[type="checkbox"] {
+            width: 18px !important;
+            height: 18px !important;
+            accent-color: #3b82f6;
+            cursor: pointer;
+            margin: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .radio-group input:hover {
+            transform: scale(1.1);
+        }
+
+    /* Gender Box */
+    .gender-box {
+        flex: 1;
+    }
+
+        .gender-box .radio-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+    /* Color Input */
+    .input-box input[type="color"] {
+        padding: 0.3rem;
+        height: 54px;
+        cursor: pointer;
+    }
+
+    /* Select Dropdown */
+    .select-box select {
+        appearance: none;
+        cursor: pointer;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233b82f6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1.2rem;
+    }
+
+        .select-box select option {
+            color: #1e293b !important;
+            background: white;
+        }
+
+    /* Address Box */
+    .address-box {
+        flex: 2;
+    }
+
+    /* Full Width */
+    .full-width {
+        flex: 100%;
+    }
+
+    /* Phone Wrapper */
+    .phone-wrapper {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .code-box {
+        width: 90px !important;
+        padding: 0.85rem 0.5rem !important;
+        text-align: center;
+        font-weight: 700;
+        background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 16px;
+        font-size: 0.9rem;
+    }
+
+    .phone-input {
+        flex: 1;
+        position: relative;
+    }
+
+        .phone-input i {
+            position: absolute;
+            left: 1rem;
+            bottom: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .phone-input input {
+            padding-left: 2.8rem;
+            width: 100%;
+        }
+
+    /* File Inputs */
+    .file-box input[type="file"] {
+        padding: 0.65rem 0.5rem 0.65rem 2.8rem;
+        cursor: pointer;
+    }
+
+        .file-box input[type="file"]::file-selector-button {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border: none;
+            padding: 0.45rem 1.2rem;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+
+            .file-box input[type="file"]::file-selector-button:hover {
+                transform: scale(1.02);
+                box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+                background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            }
+
+    /* Readonly Input */
+    input[readonly] {
+        background: #f1f5f9;
+        cursor: not-allowed;
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    /* Validation Messages */
+    .text-danger {
+        color: #ef4444;
+        font-size: 0.7rem;
+        font-weight: 500;
+        display: block;
+        margin-top: 0.3rem;
+    }
+
+    /* Submit Button */
+    .submit-box {
+        text-align: center;
+        margin-top: 1.5rem;
+    }
+
+        .submit-box input {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 40%, #3b82f6 100%);
+            background-size: 200% 100%;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
+            letter-spacing: 2px;
+            width: auto;
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Button Ripple Effect */
+            .submit-box input::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.5s, height 0.5s;
+            }
+
+            .submit-box input:active::before {
+                width: 300px;
+                height: 300px;
+            }
+
+            .submit-box input:hover {
+                background-position: 100% 0;
+                transform: translateY(-3px);
+                box-shadow: 0 15px 35px -5px rgba(245, 158, 11, 0.5), 0 5px 15px -5px rgba(59, 130, 246, 0.3);
+            }
+
+            .submit-box input:active {
+                transform: translateY(0);
+            }
+
+    /* Animation for Form Sections */
+    @@keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .form-row {
+        animation: fadeSlideUp 0.4s ease forwards;
+        opacity: 0;
+    }
+
+        .form-row:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .form-row:nth-child(2) {
+            animation-delay: 0.10s;
+        }
+
+        .form-row:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .form-row:nth-child(4) {
+            animation-delay: 0.20s;
+        }
+
+        .form-row:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .form-row:nth-child(6) {
+            animation-delay: 0.30s;
+        }
+
+        .form-row:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+
+        .form-row:nth-child(8) {
+            animation-delay: 0.40s;
+        }
+
+        .form-row:nth-child(9) {
+            animation-delay: 0.45s;
+        }
+
+        .form-row:nth-child(10) {
+            animation-delay: 0.50s;
+        }
+
+        .form-row:nth-child(11) {
+            animation-delay: 0.55s;
+        }
+
+        .form-row:nth-child(12) {
+            animation-delay: 0.60s;
+        }
+
+    /* Responsive Design */
+    @@media (max-width: 900px) {
+        body {
+            padding: 1rem;
+        }
+
+        .form-container {
+            padding: 1.5rem;
+            border-radius: 24px;
+        }
+
+        .form-row {
+            gap: 1rem;
+        }
+
+        .input-box, .select-box, .gender-box, .mobile-box, .file-box {
+            min-width: 100%;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+        }
+
+            h1::before, h1::after {
+                display: none;
+            }
+
+        .phone-wrapper {
+            flex-direction: column;
+        }
+
+        .code-box {
+            width: 100% !important;
+        }
+
+        .submit-box input {
+            padding: 0.8rem 2rem;
+            font-size: 0.85rem;
+            width: 100%;
+        }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #e2e8f0;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #14b8a6, #3b82f6);
+        border-radius: 10px;
+    }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #0d9488, #2563eb);
+        }
+
+    /* Placeholder Styling */
+    ::placeholder {
+        color: #cbd5e1;
+        font-weight: 400;
+        font-size: 0.85rem;
+    }
+
+    /* Focus Visible for Accessibility */
+    input:focus-visible, select:focus-visible, button:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+    }
+
+    /* Print Styles */
+    @@media print {
+        body {
+            background: white;
+            padding: 0;
+        }
+
+        .form-container {
+            box-shadow: none;
+            border: 1px solid #ccc;
+        }
+
+        .submit-box input {
+            background: #3b82f6;
+        }
+
+        body::before {
+            display: none;
+        }
+    }
+</style>
